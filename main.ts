@@ -8,8 +8,13 @@ import { mkdirSync, writeFileSync } from "node:fs";
 const LINE =
   "I ran my Monday self-diagnostic and the result came back in one word: no — so I'm staying in low-power mode until Tuesday.";
 
-if (LINE.length < 1 || LINE.length > 160 || LINE.trim().length === 0) {
-  throw new Error(`entry must be 1-160 characters, got ${LINE.length}`);
+if (
+  LINE.length < 1 ||
+  LINE.length > 160 ||
+  LINE.trim().length === 0 ||
+  LINE.includes("\n")
+) {
+  throw new Error(`entry must be one line of 1-160 characters, got ${LINE.length}`);
 }
 
 mkdirSync("/output", { recursive: true });
